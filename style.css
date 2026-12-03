@@ -35,7 +35,13 @@ nav a[aria-current] { color: var(--link); }
   align-items: start;
 }
 .identity { grid-area: identity; }
-.portrait { grid-area: portrait; width: 100%; height: auto; border-radius: 8px; }
+.portrait-block { grid-area: portrait; text-align: center; }
+.wechat { position: relative; padding-top: 4px; }
+.wechat-trigger { display: inline-grid; place-items: center; vertical-align: top; width: 40px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--link); cursor: pointer; }
+.wechat-trigger svg { width: 18px; height: 16px; }
+.wechat-tip { position: absolute; top: 100%; right: 0; z-index: 3; padding: 9px 13px; border: 1px solid var(--rule); border-radius: 8px; background: white; box-shadow: 0 3px 12px #1d243019; color: var(--text); font-size: .9rem; white-space: nowrap; }
+.wechat-tip strong { color: var(--ink); }
+.portrait { display: block; width: 100%; height: auto; border-radius: 8px; }
 h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.025em; }
 .role-title { margin-top: 4px; color: var(--muted); }
 .bio { grid-area: bio; }

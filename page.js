@@ -49,3 +49,31 @@ new IntersectionObserver(([entry]) => {
   else if (!pausedByUser) preview.play().catch(updatePreviewLabel);
 }).observe(preview);
 updatePreviewLabel();
+
+const wechat = document.querySelector('.wechat');
+const wechatButton = wechat.querySelector('button');
+const wechatTip = document.getElementById('wechat-id');
+
+function showWeChat(show) {
+  wechatTip.hidden = !show;
+  wechatButton.setAttribute('aria-expanded', String(show));
+}
+wechatButton.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') showWeChat(true);
+});
+wechat.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && !wechatButton.matches(':focus-visible')) showWeChat(false);
+});
+wechatButton.addEventListener('focus', () => {
+  if (wechatButton.matches(':focus-visible')) showWeChat(true);
+});
+wechatButton.addEventListener('blur', () => showWeChat(false));
+wechatButton.addEventListener('click', event => {
+  showWeChat(event.pointerType === 'mouse' || wechatTip.hidden);
+});
+document.addEventListener('pointerdown', event => {
+  if (!wechat.contains(event.target)) showWeChat(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') showWeChat(false);
+});
